@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/cobro/:token", "destination": "/index.html" },
+    { "source": "/evento/cobro/:token", "destination": "/index.html" }
+  ]
+}

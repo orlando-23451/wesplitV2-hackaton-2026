@@ -1,0 +1,120 @@
+.login {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(100%, 400px);
+  padding: clamp(20px, 6vw, 32px);
+}
+
+.login-card h1 {
+  margin-block: 22px 18px;
+}
+
+.login-card form {
+  display: grid;
+  gap: 16px;
+}
+
+.login-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.login-options button {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding-inline: 8px;
+  background: var(--paper);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.login-options button[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+@media (hover: hover) {
+  .login-options button:hover {
+    background: #eff4ff;
+    border-color: var(--blue);
+    transform: translateY(-2px);
+  }
+
+  .login-options button[aria-pressed="true"]:hover {
+    background: #194dc7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-options button {
+    transition: none;
+  }
+
+  .login-options button:hover {
+    transform: none;
+  }
+}
+
+.login-submit {
+  min-height: 48px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  cursor: pointer;
+}
+
+.login-submit:not(:disabled):hover {
+  background: #194dc7;
+}
+
+.login-card :is(input, button):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.login-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 14px;
+  margin-top: 12px;
+}
+
+.login-links button {
+  min-height: 40px;
+  padding-inline: 4px;
+  border: 0;
+  background: transparent;
+  color: #194dc7;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.login-links button:hover {
+  text-decoration: underline;
+}
+
+.login-note,
+.login-error {
+  font-size: 13px;
+}
+
+.login-note {
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+.login-error {
+  color: #a12222;
+}
